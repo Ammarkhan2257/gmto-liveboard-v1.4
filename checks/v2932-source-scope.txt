@@ -1,0 +1,6 @@
+Five frontend files added/changed; every other cumulative source file byte-identical, no source removed.
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/classroomPerformanceV2932.ts
+FRONTEND/src/continuousDocuments.ts
+FRONTEND/src/documents.ts
+FRONTEND/src/useBoardPresence.ts

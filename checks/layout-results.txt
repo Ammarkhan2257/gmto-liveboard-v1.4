@@ -1,0 +1,18 @@
+1920x1080 grid: 260.0x242.1, preview 258.0x145.1, 260px 260px 260px 260px 260px PASS
+1920x1080 list: preview 208.0x117.0 PASS
+1440x900 grid: 260.0x242.1, preview 258.0x145.1, 260px 260px 260px 260px PASS
+1440x900 list: preview 208.0x117.0 PASS
+1280x720 grid: 260.0x242.1, preview 258.0x145.1, 260px 260px 260px PASS
+1280x720 list: preview 208.0x117.0 PASS
+1024x768 grid: 210.0x214.0, preview 208.0x117.0, 210px 210px 210px PASS
+1024x768 list: preview 208.0x117.0 PASS
+768x1024 grid: 210.0x214.0, preview 208.0x117.0, 210px 210px PASS
+768x1024 list: preview 185.8x104.5 PASS
+430x932 grid: 197.0x206.7, preview 195.0x109.7, 197px 197px PASS
+430x932 list: preview 138.0x77.6 PASS
+390x844 grid: 177.0x195.4, preview 175.0x98.4, 177px 177px PASS
+390x844 list: preview 122.0x68.6 PASS
+320x568 grid: 142.0x175.8, preview 140.0x78.8, 142px 142px PASS
+320x568 list: preview 94.0x52.9 PASS
+873x393 grid: 418.5x331.3, preview 416.5x234.3, 418.5px 418.5px PASS
+873x393 list: preview 208.0x117.0 PASS

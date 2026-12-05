@@ -1,0 +1,9 @@
+PASS first heartbeat
+PASS two distinct accounts
+PASS same account tabs deduplicate
+PASS short disconnect retained
+PASS expired account removed
+PASS invalid cache ignored
+PASS existing account can refresh at capacity
+PASS capacity enforced
+PASS expired capacity reclaimed

@@ -1,0 +1,2 @@
+44/44 recovery-file and page-response assertions passed
+60/60 isolated actual save/restore/open state assertions passed

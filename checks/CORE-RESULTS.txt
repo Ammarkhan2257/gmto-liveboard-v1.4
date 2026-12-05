@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 44 unique original resources remain valid
+ok 1 - 44 unique original resources remain valid
+  ---
+  duration_ms: 5.947072
+  type: 'test'
+  ...
+# Subtest: 12 common circuit components create valid finite vectors
+ok 2 - 12 common circuit components create valid finite vectors
+  ---
+  duration_ms: 0.637192
+  type: 'test'
+  ...
+# Subtest: Biology organelles create vectors
+ok 3 - Biology organelles create vectors
+  ---
+  duration_ms: 0.341386
+  type: 'test'
+  ...
+# Subtest: Practice copy removes original text from inserted primitives
+ok 4 - Practice copy removes original text from inserted primitives
+  ---
+  duration_ms: 0.432884
+  type: 'test'
+  ...
+# Subtest: Resource recognized only with consistent metadata and group
+ok 5 - Resource recognized only with consistent metadata and group
+  ---
+  duration_ms: 0.408808
+  type: 'test'
+  ...
+# Subtest: Legacy selection can remain untagged
+ok 6 - Legacy selection can remain untagged
+  ---
+  duration_ms: 0.16537
+  type: 'test'
+  ...
+# Subtest: Labels use arrow pointing to chosen target and blank is editable
+ok 7 - Labels use arrow pointing to chosen target and blank is editable
+  ---
+  duration_ms: 0.892688
+  type: 'test'
+  ...
+# Subtest: Panel fits compact, expanded and dragged bounds
+ok 8 - Panel fits compact, expanded and dragged bounds
+  ---
+  duration_ms: 0.305121
+  type: 'test'
+  ...
+# Subtest: Toolbar avoids selected object when room exists
+ok 9 - Toolbar avoids selected object when room exists
+  ---
+  duration_ms: 0.759326
+  type: 'test'
+  ...
+# Subtest: Layer order changes only selected element index/version
+ok 10 - Layer order changes only selected element index/version
+  ---
+  duration_ms: 2.011628
+  type: 'test'
+  ...
+# Subtest: Locked or partial groups cannot be arranged
+ok 11 - Locked or partial groups cannot be arranged
+  ---
+  duration_ms: 0.514868
+  type: 'test'
+  ...
+# Subtest: Single step does not cross protected objects
+ok 12 - Single step does not cross protected objects
+  ---
+  duration_ms: 0.228676
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 572.459306

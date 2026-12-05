@@ -1,0 +1,6 @@
+<?php
+require __DIR__.'/../BACKEND/app/Support/LiveBoardDashboardPolicy.php';
+use App\Support\LiveBoardDashboardPolicy as P;
+$n=0;function check($ok,$name){global $n;if(!$ok)throw new RuntimeException($name);$n++;echo "PASS $name\n";}
+function rejects($s,$max,$multi=false){try{P::text($s,$max,$multi);return false;}catch(InvalidArgumentException){return true;}}
+check(P::text('  Hello  ',100)==='Hello','trim title');check(P::text("Hello\r\nWorld",1000,true)==="Hello\nWorld",'normalize newlines');check(P::text('你好',2)==='你好','Unicode accepted');check(P::text('<script>',100)==='<script>','literal markup retained for escaped rendering');check(rejects(' ',100),'blank rejected');check(rejects("a\nb",100),'multiline title rejected');check(rejects("a\0b",1000,true),'NUL rejected');check(rejects("a\u{202E}b",100),'direction override rejected');check(rejects(str_repeat('a',101),100),'long title rejected');check(rejects(str_repeat('a',1001),1000,true),'long body rejected');check(P::text(str_repeat('é',100),100)===str_repeat('é',100),'Unicode length limit');check(rejects("\xff",100),'invalid UTF8 rejected');check(P::PIN_LIMIT===20&&P::VISIT_LIMIT===30&&P::ACTIVE_LIMIT===30&&P::ANNOUNCEMENT_DAYS===30,'configured bounds');echo "$n policy assertions passed\n";

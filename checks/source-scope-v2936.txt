@@ -1,0 +1,13 @@
+97 unchanged, 5 modified, 7 added, 0 removed
+MOD BACKEND/app/Http/Controllers/LiveBoardController.php
+MOD BACKEND/app/Http/Controllers/LiveBoardGuestController.php
+MOD BACKEND/routes/liveboard-dashboard.php
+MOD FRONTEND/src/OnlineApp.tsx
+MOD FRONTEND/src/WhiteboardControls.tsx
+ADD BACKEND/app/Support/LiveBoardRevisionPolicy.php
+ADD BACKEND/database/migrations/2026_12_04_000336_add_liveboard_revision_origin.php
+ADD BACKEND/tests/Feature/LiveBoardRevisionHistoryTest.php
+ADD FRONTEND/src/RevisionHistoryDialog.ts
+ADD FRONTEND/src/gmto-history-v2936.css
+ADD FRONTEND/src/gmto-visual-v2936.css
+ADD FRONTEND/src/revisionHistoryV2936.ts

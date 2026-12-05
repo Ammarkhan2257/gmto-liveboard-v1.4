@@ -1,0 +1,6 @@
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/TemplateLibrary.tsx
+FRONTEND/src/gmto-templates-v2927.css
+BACKEND/app/Support/LiveBoardTemplateLibrary.php
+BACKEND/app/Http/Controllers/LiveBoardTemplateController.php
+BACKEND/routes/liveboard-templates.php

@@ -1,0 +1,33 @@
+PASS enabled true
+PASS enabled 1
+PASS enabled '1'
+PASS not enabled false
+PASS not enabled 0
+PASS not enabled '0'
+PASS not enabled NULL
+PASS not enabled 'false'
+PASS not enabled 2
+PASS current version
+PASS numeric string version
+PASS missing legacy stamp
+PASS stale version
+PASS disabled with matching stamp
+PASS reactivation rejects old session
+PASS reactivated new session
+PASS missing account
+PASS noncanonical version
+PASS boolean version
+PASS admin can suspend tutor
+PASS admin can reactivate tutor
+PASS tutor cannot change account
+PASS self protected
+PASS other admin protected
+PASS student protected
+PASS disabled admin denied
+PASS missing target denied
+PASS member lease
+PASS removed membership
+PASS admin lease
+PASS disabled lease
+PASS old lease after reactivation
+32 checks passed

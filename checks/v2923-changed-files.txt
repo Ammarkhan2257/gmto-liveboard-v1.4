@@ -1,0 +1,9 @@
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/ProjectLifecycle.tsx
+FRONTEND/src/gmto-project-v2923.css
+BACKEND/app/Http/Controllers/LiveBoardController.php
+BACKEND/app/Http/Controllers/LiveBoardProjectController.php
+BACKEND/app/Http/Controllers/LiveBoardRealtimeAccessController.php
+BACKEND/app/Support/LiveBoardProjectPolicy.php
+BACKEND/database/migrations/2026_12_04_000323_add_liveboard_project_archive.php
+BACKEND/routes/liveboard-projects.php

@@ -1,0 +1,28 @@
+PASS active grant limited to reviewer
+PASS exact expiry
+PASS expired grant
+PASS closed board cannot elevate
+PASS pending no grant
+PASS ended no grant
+PASS missing expiry no grant
+PASS existing editor unchanged
+PASS existing reviewer unchanged
+PASS pending expires
+PASS approved expires
+PASS no request
+PASS editor raises hand
+PASS no duplicate pending
+PASS reader requests writing
+PASS reviewer already writes
+PASS hand cannot elevate
+PASS edit not hand acknowledgement
+PASS valid approval
+PASS stale approval denied
+PASS closed approval denied
+PASS role changed approval denied
+PASS cancel request
+PASS decline request
+PASS end active turn
+PASS cannot end pending
+PASS unknown action denied
+27 assertions passed

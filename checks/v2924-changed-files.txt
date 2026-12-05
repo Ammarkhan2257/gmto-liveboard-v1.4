@@ -1,0 +1,8 @@
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/OrganisationSettings.tsx
+FRONTEND/src/gmto-organisation-v2924.css
+BACKEND/app/Http/Controllers/LiveBoardGuestController.php
+BACKEND/app/Http/Controllers/LiveBoardOrganisationController.php
+BACKEND/app/Support/LiveBoardOrganisation.php
+BACKEND/database/migrations/2026_12_04_000324_create_liveboard_organisation_settings.php
+BACKEND/routes/liveboard-organisation.php

@@ -1,0 +1,98 @@
+/* Compact object controls; scoped to online board. */
+.wb-shell .gm287-object{width:max-content;max-width:min(560px,calc(100vw - 16px));padding:7px 9px;border:1px solid #e0e3ea;border-radius:4px;box-shadow:0 3px 12px #11182725;color:#303846;font-size:13px;}
+.wb-shell .gm287-object .gm28-object-row{gap:3px;min-height:39px;flex-wrap:wrap;}
+.wb-shell .gm287-object .gm28-object-row b:empty{display:none}
+.wb-shell .gm287-object button,.wb-shell .gm287-object select{background:white;border:0;border-radius:3px;color:#303846;min-height:36px;font-size:13px;}
+.wb-shell .gm287-object button:hover,.wb-shell .gm287-object button[aria-expanded=true],.wb-shell .gm287-object button[aria-pressed=true]{background:#e9edf8;color:#2456a5;box-shadow:inset 0 -2px #2456a5}
+.wb-shell .gm287-object button:disabled{opacity:.35;cursor:not-allowed;box-shadow:none;}
+.wb-shell .gm287-object .gm281-lock-action{background:#eef2f8;color:#2456a5;}
+.gm287-palette,.gm287-actions,.gm287-alpha,.gm287-fill-opacity>div{position:absolute;top:calc(100% + 3px);right:0;z-index:2;background:#fff;border:1px solid #e0e3ea;box-shadow:0 3px 14px #11182726;border-radius:4px;color:#303846;padding:10px;max-width:calc(100vw - 20px);box-sizing:border-box;}
+.gm287-palette{width:270px;}.gm287-palette-title{text-align:center;font-weight:600;margin:1px 0 9px;}.wb-shell .gm287-object .gm28-object-palette{gap:7px;padding:0;max-width:none;justify-items:center;}.wb-shell .gm287-object .gm28-object-palette button{width:33px;height:33px;border:1px solid #657080;border-radius:50%;min-height:0;}.wb-shell .gm287-object .gm28-object-palette button[aria-pressed=true]{outline:2px solid #2456a5;outline-offset:3px;box-shadow:none}.gm287-palette-footer{border-top:1px solid #e4e6ea;margin-top:12px;padding-top:7px;display:flex;align-items:center;justify-content:space-between;}.gm287-palette-footer input{width:38px;height:30px;}
+.gm287-actions{display:grid;min-width:200px;padding:5px;}.wb-shell .gm287-actions button{text-align:left;}.gm287-alpha,.gm287-fill-opacity>div{width:245px;text-align:center;}.gm287-alpha output,.gm287-fill-opacity output{display:inline-block;padding:5px 10px;background:#e9edf8;border-radius:4px;}.gm287-alpha label,.gm287-fill-opacity label{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12px;}.gm287-alpha input,.gm287-fill-opacity input{flex:1;min-width:0;accent-color:#2456a5}.gm287-fill-opacity{position:relative;}.gm287-fill-opacity summary{list-style:none;cursor:pointer;padding:7px;font-size:20px;text-align:center;}.gm287-fill-opacity summary::-webkit-details-marker{display:none}.gm287-fill-opacity>div{right:0;top:100%;}.gm287-error{color:#9d2435;font-size:12px;padding:5px;}.wb-shell .gm28-lock-list small{display:none;}
+
+/* v2.8.8 — unified compact menu styling. Scope only the online GMTO controls. */
+.wb-shell .gm17-controls .gm288-context { padding:8px; border:1px solid #e0e3ea; border-radius:4px; box-shadow:0 4px 14px #172b4d26; background:#fff; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row { gap:3px; justify-content:center; align-items:center; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row > * { flex-shrink:0; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row button,
+.wb-shell .gm17-controls .gm288-context .gm19-context-row select { background:#fff; border:0; border-radius:3px; box-shadow:none; color:#303a49; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row button:hover,
+.wb-shell .gm17-controls .gm288-context .gm19-context-row button[aria-pressed=true],
+.wb-shell .gm17-controls .gm288-context .gm19-context-row button[aria-expanded=true] { background:#e9edf8; color:#2456a5; box-shadow:inset 0 -2px #2456a5; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row select { width:auto; min-width:0; min-height:40px; padding:4px 3px; font-size:13px; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row select:focus:not(:focus-visible) { outline:0; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row .gm19-quick { width:40px; min-width:40px; height:44px; }
+.wb-shell .gm17-controls .gm288-context .gm19-context-row > i { margin:0 2px; flex:0 0 1px; }
+.wb-shell .gm17-controls .gm288-context .gm19-colour-button { min-width:42px; padding:4px; }
+.wb-shell .gm17-controls .gm288-context .gm19-colour-button span { width:22px; height:22px; }
+.wb-shell .gm17-controls .gm288-context .gm286-more > button { width:29px; min-width:29px; height:41px; padding:3px; }
+.wb-shell .gm17-controls .gm288-context .gm286-more-panel { width:200px; padding:6px; gap:2px; }
+.wb-shell .gm17-controls .gm288-context .gm286-more-panel label { padding:5px 6px; min-height:30px; }
+.wb-shell .gm17-controls .gm288-context .gm286-more-panel button { justify-content:flex-start; min-height:34px; padding:6px 8px; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm19-context-row { display:grid; grid-template-columns:minmax(0,1fr) 49px; align-items:start; gap:7px; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm26-shapes { grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; align-content:start; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm26-shapes button { width:100%; min-width:0; height:48px; padding:3px; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm26-shapes svg { width:34px; height:34px; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm26-shape-styles { display:flex; flex-direction:column; align-items:stretch; gap:0; padding:0 0 0 4px; border:0; border-left:1px solid #e0e3ea; width:auto; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm26-shape-styles > button,
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm287-fill-opacity > button,
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm286-more > button { width:100%; min-width:0; height:38px; min-height:38px; padding:3px; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm287-fill-opacity { position:static; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm287-fill-opacity > button svg+svg { width:12px;height:12px; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm286-more { grid-column:auto; justify-self:auto; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm286-more-panel { z-index:4; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape .gm287-fill-opacity > div { z-index:4; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape.gm288-fly-right .gm19-colour-panel,
+.wb-shell .gm17-controls .gm288-context.gm286-shape.gm288-fly-right .gm287-fill-opacity > div { top:0; right:auto; left:calc(100% + 2px); }
+.wb-shell .gm17-controls .gm288-context.gm286-shape.gm288-fly-left .gm19-colour-panel,
+.wb-shell .gm17-controls .gm288-context.gm286-shape.gm288-fly-left .gm287-fill-opacity > div { top:0; left:auto; right:calc(100% + 2px); }
+.wb-shell .gm17-controls .gm288-context .gm19-colour-panel { width:270px; max-width:100%; }
+.wb-shell .gm17-controls .gm288-context .gm19-colour-grid button[aria-pressed=true],
+.wb-shell .gm287-object .gm28-object-palette button[aria-pressed=true] { outline:0; box-shadow:0 0 0 4px #e9edf8,0 5px 0 1px #2456a5; }
+.wb-shell .gm17-controls .gm288-context.gm286-shape.gm288-fly-below .gm287-fill-opacity > div { top:calc(100% + 2px); right:0; }
+/* Floating selected-object toolbar: flat white, not a row of pills. */
+.wb-shell .gm28-object.gm287-object { width:max-content; max-width:min(650px,calc(100vw - 16px)); padding:6px 8px; border:1px solid #e0e3ea; border-radius:4px; box-shadow:0 4px 14px #172b4d26; background:#fff; }
+.wb-shell .gm28-object.gm287-object .gm28-object-row { gap:3px; min-height:40px; align-items:center; }
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button,
+.wb-shell .gm28-object.gm287-object .gm28-object-row > select,
+.wb-shell .gm28-object.gm287-object .gm287-actions button { display:inline-flex; align-items:center; justify-content:center; gap:4px; background:#fff; color:#303a49; border:0; border-radius:3px; box-shadow:none; padding:5px 7px; min-height:39px; font-size:13px; }
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button:first-child { border-right:1px solid #e4e6ed; border-radius:0; padding-right:10px; margin-right:3px; }
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button.gm281-lock-action { background:#fff; color:#303a49; }
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button:hover,
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button[aria-pressed=true],
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button[aria-expanded=true] { background:#e9edf8; color:#2456a5; box-shadow:inset 0 -2px #2456a5; }
+.wb-shell .gm28-object.gm287-object .gm28-swatch { width:20px; height:20px; border:1px solid #68717e; box-sizing:border-box; }
+.wb-shell .gm28-object.gm287-object .gm288-outline { background:#fff; border:4px solid; box-shadow:inset 0 0 0 1px #a2a7ad; }
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button svg+svg,
+.wb-shell .gm28-object.gm287-object .gm28-object-row > button span+svg { width:12px;height:12px; }
+.wb-shell .gm28-object.gm287-object .gm287-actions { min-width:218px; padding:5px; gap:1px; }
+.wb-shell .gm28-object.gm287-object .gm287-actions button { justify-content:flex-start; padding:7px 9px; font-weight:500; }
+.wb-shell .gm28-object.gm287-object .gm287-actions button:hover { background:#e9edf8; }
+.wb-shell .gm28-object.gm287-object .gm287-actions button:disabled { opacity:.4; cursor:not-allowed; }
+.wb-shell .gm28-object.gm287-object .gm287-actions button svg { width:17px; height:17px; margin-right:5px; }
+.wb-shell .gm28-object.gm287-object .gm288-menu-opacity { display:flex; align-items:center; justify-content:space-between; padding:4px 9px; font-size:13px; border-bottom:1px solid #e0e3ea; }
+.wb-shell .gm28-object.gm287-object .gm288-menu-opacity select { min-height:32px; background:#fff; border:0; }
+@media(max-width:580px){
+ .wb-shell .gm17-controls .gm288-context.gm286-shape .gm26-shapes { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .wb-shell .gm17-controls .gm288-context .gm19-colour-panel { position:static; width:100%; max-height:215px; margin-top:5px; }
+ .wb-shell .gm17-controls .gm288-context.gm286-shape .gm287-fill-opacity>div { left:auto; right:0; top:100%; width:min(245px,100%); }
+ .wb-shell .gm17-controls .gm288-context .gm286-more-panel { position:absolute; max-width:min(200px,calc(100vw - 30px)); }
+}
+
+/* v2.8.9: single pin action and in-place secondary toolbar. */
+.wb-shell .gm28-object.gm287-object.gm289-object .gm28-object-row { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; }
+.wb-shell .gm28-object.gm287-object.gm289-object .gm28-object-row > button { min-width:34px; flex-shrink:0; }
+.wb-shell .gm28-object.gm287-object.gm289-object .gm28-object-row > button.gm289-more { border-left:1px solid #e4e6ed; margin-left:3px; padding-left:9px; }
+.wb-shell .gm28-object.gm287-object.gm289-object .gm28-object-row > button.gm289-pin[aria-pressed=true] svg { fill:currentColor; }
+.wb-shell .gm28-object.gm287-object.gm289-object .gm28-object-row > button:disabled { opacity:.38; cursor:not-allowed; }
+.wb-shell .gm28-object.gm287-object.gm289-object .gm289-count { font-size:12px; color:#526173; padding:0 3px; }
+@media(max-width:700px){ .wb-shell .gm28-object.gm287-object.gm289-object .gm28-object-row { flex-wrap:wrap; } }
+
+/* v2.9.3 selected-object controls: one row, overflow scroll, permanent More. */
+.gm28-object.gm287-object.gm289-object.gm293-object{max-width:min(850px,calc(100vw - 16px));padding:4px 6px;border-radius:7px;z-index:110}
+.gm28-object.gm287-object.gm289-object.gm293-object .gm28-object-row{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:4px;min-height:36px;max-width:100%;}
+.gm293-toolbar-main{display:flex;align-items:center;gap:3px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;white-space:nowrap;}
+.gm293-toolbar-main>*{flex:none}.gm28-object.gm287-object.gm289-object.gm293-object .gm28-object-row>button.gm289-more{flex:none;margin:0;padding:4px 7px;border-left:1px solid #e4e6ed;min-width:32px}
+.gm293-object .gm293-toolbar-main button,.wb-shell .gm293-object .gm293-toolbar-main select{min-height:32px;padding:4px 6px;border:0;background:white;color:#303846;border-radius:4px;white-space:nowrap}.gm293-object .gm293-toolbar-main button:hover{background:#e9edf8;color:#2456a5}.gm293-object .gm289-count{white-space:nowrap;border-right:1px solid #e4e6ed;padding:0 8px 0 3px!important}.gm293-object .gm289-pin{border-right:1px solid #e4e6ed!important;border-radius:0!important}.gm293-object .gm289-pin[aria-pressed=true]{color:#2456a5;background:#e9edf8}.gm293-object .gm293-toolbar-main svg{width:18px;height:18px;vertical-align:middle}.gm293-object .gm293-toolbar-main .gm28-swatch+svg{width:11px;height:11px}
+.gm293-smart-panel{position:absolute;top:calc(100% + 5px);left:0;width:290px;max-width:calc(100vw - 24px);max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:7px;background:white;color:#172b43;border:1px solid #dce4ef;border-radius:7px;padding:11px;box-shadow:0 5px 18px #172b4d26;font:12px Arial,sans-serif;white-space:normal}.gm293-smart-panel header{display:flex;align-items:center;justify-content:space-between;gap:6px}.gm293-smart-panel header button{min-height:22px;padding:2px 6px}.gm293-smart-panel label{display:flex;flex-direction:column;gap:4px}.gm293-smart-panel input,.wb-shell .gm293-smart-panel select{min-height:30px;border:1px solid #cdd6e1;border-radius:4px;padding:5px;font:inherit;color:inherit;background:white;width:100%}.gm293-smart-actions,.gm293-coeff{display:flex;gap:5px}.gm293-smart-actions button,.gm293-coeff label{flex:1;min-width:0}.gm293-object .gm293-smart-panel button:not(header button){background:#eef3fa;border:1px solid #dce4ef;min-height:30px}.gm293-object .gm293-smart-panel button.gm293-smart-primary{background:#2456a5;color:white}.gm293-smart-panel small{line-height:1.4;color:#657387}
+.gm293-object.gm293-pop-up .gm293-smart-panel,.gm293-object.gm293-pop-up .gm287-alpha,.gm293-object.gm293-pop-up .gm287-palette{top:auto;bottom:calc(100% + 5px)}

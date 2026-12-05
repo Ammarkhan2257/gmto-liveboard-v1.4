@@ -1,0 +1,40 @@
+/* Scoped polish: no overrides of the Excalidraw canvas or drawing tools. */
+.gm-dashboard-v2913 .gm-content,
+.gm-dashboard-v2913 .gm-panel,
+.gm-dashboard-v2913 .gm-home-section,
+.gm-dashboard-v2913 .gm-board-caption,
+.gm-dashboard-v2913 .gm-title-main,
+.gm-dashboard-v2913 .gm-profile-identity {min-width:0}
+.gm-dashboard-v2913 .gm-board-caption,
+.gm-dashboard-v2913 .gm-panel-heading h2,
+.gm-dashboard-v2913 .gm-profile-identity,
+.gm-dashboard-v2913 .gm-created-link,
+.gm-dashboard-v2913 .gm-notice,
+.gm-dashboard-v2913 .gm-smart-error,
+.gm-dashboard-v2913 .gm-muted {overflow-wrap:anywhere}
+.gm-dashboard-v2913 .gm-panel-heading,
+.gm-dashboard-v2913 .gm-dialog-buttons,
+.gm-dashboard-v2913 .gm-title-actions {flex-wrap:wrap;row-gap:8px}
+.gm-dashboard-v2913 .gm-panel-heading > * {min-width:0}
+.gm-lifecycle-dialog,.gm296-share-dialog,.gm2910-rename,.gm-recovery-dialog {
+ box-sizing:border-box;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overscroll-behavior:contain;
+}
+.gm-lifecycle-dialog :is(input:not([type=checkbox]):not([type=radio]),select,textarea),
+.gm296-share-dialog :is(input:not([type=checkbox]):not([type=radio]),select),
+.gm-auth :is(input:not([type=checkbox]),select) {box-sizing:border-box;min-width:0;max-width:100%}
+.gm-lifecycle-dialog :is(p,dd,legend,h2,h3,[role=alert]),
+.gm296-share-dialog :is(p,[role=alert]),
+.gm297-guest-card :is(p,h1,h2,label,[role=alert]),
+.lb-online-board .lb-message {overflow-wrap:anywhere}
+.gm-dashboard-v2913 :is(button,a,input,select):focus-visible,
+.gm-lifecycle-dialog :is(button,a,input,select,textarea):focus-visible,
+.gm297-guest-card :is(button,a,input):focus-visible {
+ outline:2px solid #3978cb;outline-offset:2px;
+}
+.gm-auth,.gm297-guest-card {min-width:0;max-width:100%;box-sizing:border-box}
+@media(max-width:480px){
+ .gm-dashboard-v2913 .gm-panel-heading > button {max-width:100%;white-space:normal}
+ .gm-dashboard-v2913 .gm-dialog-buttons > button {flex:1 1 auto;min-height:44px;white-space:normal}
+ .gm-lifecycle-dialog .gm-dialog-buttons > button {min-height:44px;white-space:normal}
+ .gm297-guest-card :is(button,input:not([type=checkbox])) {min-height:44px}
+}

@@ -1,0 +1,13 @@
+/* No desktop toolbar or header changes. The tutor gets a floating notice only while a request exists. */
+.gm2917-tutor-turn{position:absolute;top:64px;right:12px;width:min(290px,calc(100% - 24px));z-index:30;background:#fff;color:#26364a;border:1px solid #d8e1eb;border-radius:9px;box-shadow:0 6px 24px #142f4924;font:13px/1.4 system-ui,sans-serif;overflow:hidden}
+.gm2917-turn-heading{width:100%;display:flex;align-items:center;justify-content:space-between;border:0;background:#edf3fb;color:#24569a;text-align:left;padding:10px 12px;font:600 13px system-ui,sans-serif;cursor:pointer}
+.gm2917-turn-list{max-height:min(280px,45vh);overflow:auto;overscroll-behavior:contain}
+.gm2917-turn-row{display:grid;gap:5px;padding:10px 12px;border-top:1px solid #e3e9f1;overflow-wrap:anywhere}
+.gm2917-turn-row small{color:#53657c}.gm2917-turn-row>div{display:flex;gap:6px;flex-wrap:wrap}
+.gm2917-turn-row button{border:1px solid #ccd7e4;background:white;color:#24569a;border-radius:5px;padding:7px 9px;cursor:pointer;font:600 12px system-ui,sans-serif}.gm2917-turn-row button.gm2917-turn-primary{background:#24569a;color:white;border-color:#24569a}.gm2917-turn-row button:disabled{opacity:.5}
+.gm2917-guest-turn{display:none}
+@media (max-width:600px), (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ .wb-shell .gm2917-guest-turn{flex:none;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:0 8px;color:#24569a;background:#f1f6fc;border-bottom:1px solid #dce6f2;font:500 11px/1.3 system-ui,sans-serif}
+ .gm2917-guest-turn span{flex:1 1 70px;min-width:0;overflow-wrap:anywhere}.gm2917-guest-turn button{min-height:44px;border:0;background:transparent;color:#24569a;font:600 12px system-ui,sans-serif;padding:4px 6px;text-decoration:underline}.gm2917-guest-turn button:disabled{opacity:.5}
+ .gm2917-turn-row button,.gm2917-turn-heading{min-height:44px}
+}

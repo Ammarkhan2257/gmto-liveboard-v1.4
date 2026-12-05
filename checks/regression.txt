@@ -1,0 +1,12 @@
+PASS rename prefills current title; unchanged disabled
+PASS blank rename blocked
+PASS failed rename leaves existing title and dialog intact
+PASS trimmed title sent to existing rename API
+PASS Escape cancels dialog
+PASS staff hands presentation to admitted student
+PASS student receives stop control without self-promotion control
+PASS tutor follows student viewport in mocked hook
+PASS follow opt out and resume
+PASS tutor reclaims and student loses presenter control
+PASS stop clears presenter
+PASS no browser exceptions

@@ -1,0 +1,12 @@
+test_guest_grants (__main__.Wiring.test_guest_grants) ... ok
+test_invite (__main__.Wiring.test_invite) ... ok
+test_ceiling (__main__.Wiring.test_ceiling) ... ok
+test_admin (__main__.Wiring.test_admin) ... ok
+test_hint (__main__.Wiring.test_hint) ... ok
+test_defaults (__main__.Wiring.test_defaults) ... ok
+test_ui (__main__.Wiring.test_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

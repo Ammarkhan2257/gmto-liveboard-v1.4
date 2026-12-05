@@ -1,0 +1,5 @@
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/SmartDashboard.tsx
+FRONTEND/src/gmto-smart-dashboard.css
+FRONTEND/src/boardNavigationV2928.ts
+FRONTEND/src/gmto-navigation-v2928.css

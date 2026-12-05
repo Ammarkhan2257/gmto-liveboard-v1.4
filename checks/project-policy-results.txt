@@ -1,0 +1,36 @@
+PASS 1 role admin status 1
+PASS 2 role admin status 0
+PASS 3 role tutor status 1
+PASS 4 role tutor status 0
+PASS 5 role student status 1
+PASS 6 role student status 0
+PASS 7 role coordinator status 1
+PASS 8 role coordinator status 0
+PASS 9 missing actor
+PASS 10 action archive archived 1
+PASS 11 action archive archived 0
+PASS 12 action restore archived 1
+PASS 13 action restore archived 0
+PASS 14 action duplicate archived 1
+PASS 15 action duplicate archived 0
+PASS 16 action delete archived 1
+PASS 17 action delete archived 0
+PASS 18 bounds 20/100/33554432
+PASS 19 bounds 21/100/1
+PASS 20 bounds 1/101/1
+PASS 21 bounds 1/1/33554433
+PASS 22 bounds 0/0/0
+PASS 23 bounds -1/0/0
+PASS 24 unarchived board marked
+PASS 25 previous archive preserved
+PASS 26 restore marker true
+PASS 27 restore marker 1
+PASS 28 restore marker '1'
+PASS 29 restore marker false
+PASS 30 restore marker 0
+PASS 31 restore marker '0'
+PASS 32 restore marker NULL
+PASS 33 stable snapshot
+PASS 34 revision change detected
+PASS 35 sharing count change detected
+35 isolated policy assertions passed

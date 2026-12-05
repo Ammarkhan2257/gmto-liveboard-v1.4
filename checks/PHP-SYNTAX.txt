@@ -1,0 +1,4 @@
+No syntax errors detected in /tmp/lb298/pkg/BACKEND/routes/liveboard-guests.php
+No syntax errors detected in /tmp/lb298/pkg/BACKEND/app/Support/LiveBoardParticipantView.php
+No syntax errors detected in /tmp/lb298/pkg/BACKEND/app/Http/Controllers/LiveBoardPresenceController.php
+No syntax errors detected in /tmp/lb298/pkg/BACKEND/app/Http/Controllers/LiveBoardGuestController.php

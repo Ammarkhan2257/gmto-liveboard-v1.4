@@ -1,0 +1,1 @@
+19/19 board grant and lease assertions passed

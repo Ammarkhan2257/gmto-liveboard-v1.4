@@ -1,0 +1,11 @@
+PASS real component metadata render
+PASS only known tutor status selectable
+PASS password required
+PASS server error visible
+PASS cancel sends nothing
+PASS suspend, refresh and audit
+PASS reactivate and audit
+PASS non-admin hidden
+PASS failed reads block account changes
+PASS 390px account panel without document overflow
+PASS no uncaught browser exceptions

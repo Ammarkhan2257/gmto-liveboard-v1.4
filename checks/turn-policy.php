@@ -1,0 +1,32 @@
+<?php
+require __DIR__.'/../BACKEND/app/Support/LiveBoardTurns.php';
+use App\Support\LiveBoardTurns as T;
+$count=0;function check($a,$b,$msg){global $count;if($a!==$b)throw new RuntimeException($msg.' expected '.var_export($b,true).' got '.var_export($a,true));echo 'PASS '.$msg.PHP_EOL;$count++;}
+check(T::effective('reader','approved',101,100,true),'reviewer','active grant limited to reviewer');
+check(T::effective('reader','approved',100,100,true),'reader','exact expiry');
+check(T::effective('reader','approved',99,100,true),'reader','expired grant');
+check(T::effective('reader','approved',101,100,false),'reader','closed board cannot elevate');
+check(T::effective('reader','pending',101,100,true),'reader','pending no grant');
+check(T::effective('reader','ended',101,100,true),'reader','ended no grant');
+check(T::effective('reader','approved',null,100,true),'reader','missing expiry no grant');
+check(T::effective('editor','approved',101,100,true),'editor','existing editor unchanged');
+check(T::effective('reviewer','approved',101,100,true),'reviewer','existing reviewer unchanged');
+check(T::state('pending',100,100),'expired','pending expires');
+check(T::state('approved',100,100),'expired','approved expires');
+check(T::state(null,null,100),'idle','no request');
+check(T::allowed('hand','idle',null,'editor',true),true,'editor raises hand');
+check(T::allowed('hand','pending','hand','reader',true),false,'no duplicate pending');
+check(T::allowed('edit','idle',null,'reader',true),true,'reader requests writing');
+check(T::allowed('edit','idle',null,'reviewer',true),false,'reviewer already writes');
+check(T::allowed('approve','pending','hand','reader',true),false,'hand cannot elevate');
+check(T::allowed('acknowledge','pending','edit','reader',true),false,'edit not hand acknowledgement');
+check(T::allowed('approve','pending','edit','reader',true),true,'valid approval');
+check(T::allowed('approve','expired','edit','reader',true),false,'stale approval denied');
+check(T::allowed('approve','pending','edit','reader',false),false,'closed approval denied');
+check(T::allowed('approve','pending','edit','editor',true),false,'role changed approval denied');
+check(T::allowed('cancel','pending','edit','reader',true),true,'cancel request');
+check(T::allowed('decline','pending','edit','reader',true),true,'decline request');
+check(T::allowed('end','approved','edit','reader',true),true,'end active turn');
+check(T::allowed('end','pending','edit','reader',true),false,'cannot end pending');
+check(T::allowed('unknown','idle',null,'reader',true),false,'unknown action denied');
+echo "$count assertions passed\n";

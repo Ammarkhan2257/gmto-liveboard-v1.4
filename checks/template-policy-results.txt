@@ -1,0 +1,42 @@
+PASS eight master templates
+PASS unique template IDs
+PASS lesson-plan native scene validates
+PASS lesson-plan no assets or copied files
+PASS lesson-plan independent object IDs
+PASS lesson-plan editable, no links or deleted elements
+PASS coordinate-grid native scene validates
+PASS coordinate-grid no assets or copied files
+PASS coordinate-grid independent object IDs
+PASS coordinate-grid editable, no links or deleted elements
+PASS number-line native scene validates
+PASS number-line no assets or copied files
+PASS number-line independent object IDs
+PASS number-line editable, no links or deleted elements
+PASS series-circuit native scene validates
+PASS series-circuit no assets or copied files
+PASS series-circuit independent object IDs
+PASS series-circuit editable, no links or deleted elements
+PASS atomic-shells native scene validates
+PASS atomic-shells no assets or copied files
+PASS atomic-shells independent object IDs
+PASS atomic-shells editable, no links or deleted elements
+PASS animal-cell native scene validates
+PASS animal-cell no assets or copied files
+PASS animal-cell independent object IDs
+PASS animal-cell editable, no links or deleted elements
+PASS exam-practice native scene validates
+PASS exam-practice no assets or copied files
+PASS exam-practice independent object IDs
+PASS exam-practice editable, no links or deleted elements
+PASS tutor-training native scene validates
+PASS tutor-training no assets or copied files
+PASS tutor-training independent object IDs
+PASS tutor-training editable, no links or deleted elements
+PASS title trimmed
+PASS title upper boundary
+PASS invalid title 0
+PASS invalid title 1
+PASS invalid title 2
+PASS invalid title 3
+PASS unknown template rejected
+41 assertions passed

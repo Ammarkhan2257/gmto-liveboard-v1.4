@@ -1,0 +1,95 @@
+{
+  "baseUrl": "http://127.0.0.1:8000",
+  "classrooms": [
+    {
+      "lesson": 1,
+      "page": 1,
+      "title": "GMTO-QA-01",
+      "tutorEmail": "qa-01@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 2,
+      "page": 2,
+      "title": "GMTO-QA-02",
+      "tutorEmail": "qa-02@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 3,
+      "page": 3,
+      "title": "GMTO-QA-03",
+      "tutorEmail": "qa-03@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 4,
+      "page": 4,
+      "title": "GMTO-QA-04",
+      "tutorEmail": "qa-04@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 5,
+      "page": 5,
+      "title": "GMTO-QA-05",
+      "tutorEmail": "qa-05@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 6,
+      "page": 6,
+      "title": "GMTO-QA-06",
+      "tutorEmail": "qa-06@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 7,
+      "page": 7,
+      "title": "GMTO-QA-07",
+      "tutorEmail": "qa-07@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 8,
+      "page": 8,
+      "title": "GMTO-QA-08",
+      "tutorEmail": "qa-08@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 9,
+      "page": 9,
+      "title": "GMTO-QA-09",
+      "tutorEmail": "qa-09@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    },
+    {
+      "lesson": 10,
+      "page": 10,
+      "title": "GMTO-QA-10",
+      "tutorEmail": "qa-10@example.test",
+      "tutorPassword": "REPLACE_WITH_LOCAL_QA_PASSWORD",
+      "guestToken": "REPLACE_WITH_LOCAL_QA_INVITE_TOKEN",
+      "guestPassword": ""
+    }
+  ]
+}

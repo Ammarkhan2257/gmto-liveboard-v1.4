@@ -1,0 +1,3 @@
+PASS 95 prior source files byte-identical to v2.9.33; added only REALTIME/hub.mjs, byte-identical to original v1.5 FullStack archive.
+Baseline SHA256 c5f7cb9a118436d9c88f215778d1aa2476c90a74a1aa7028b9ba13eaeebce7d3
+No new migrations or production dependency changes. Historical v2933 test_scope intentionally excludes the newly recovered hub; superseded by this exact comparison.

@@ -1,0 +1,14 @@
+PASS trim title
+PASS normalize newlines
+PASS Unicode accepted
+PASS literal markup retained for escaped rendering
+PASS blank rejected
+PASS multiline title rejected
+PASS NUL rejected
+PASS direction override rejected
+PASS long title rejected
+PASS long body rejected
+PASS Unicode length limit
+PASS invalid UTF8 rejected
+PASS configured bounds
+13 policy assertions passed

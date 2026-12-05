@@ -1,0 +1,6 @@
+Five changed/new frontend files, all other cumulative source files byte-identical; no removed files.
+FRONTEND/src/DraftRecoveryDialog.tsx
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/WhiteboardControls.tsx
+FRONTEND/src/draftRecoveryV2931.ts
+FRONTEND/src/gmto-recovery-v2931.css

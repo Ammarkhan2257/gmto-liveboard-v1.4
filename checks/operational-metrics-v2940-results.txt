@@ -1,0 +1,12 @@
+✔ disabled produces no output and no window (1.818318ms)
+✔ fixed counts and buckets, no dimensions or user-supplied values (1.483803ms)
+✔ logging failure cannot break caller; next window resets (0.48739ms)
+✔ only recognized counters; gauge stays nonnegative (0.31126ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 171.631632

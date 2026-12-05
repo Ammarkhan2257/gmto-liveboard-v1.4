@@ -1,0 +1,12 @@
+✔ valid for five seconds from start, not receipt (0.877516ms)
+✔ expired lease prevents send and receive (0.222115ms)
+✔ admission requires room, user and generation (0.315686ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7.019783
+19/19 board grant and lease assertions passed

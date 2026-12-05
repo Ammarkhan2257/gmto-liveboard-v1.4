@@ -1,0 +1,16 @@
+// Deterministic isolated test: actual transpiled hook, fake React lifecycle, API, socket and timers.
+const assert=require('node:assert/strict'),fs=require('node:fs'),ts=require('typescript');
+let n=0;const eq=(a,b)=>{assert.equal(a,b);n++};
+let teardown,connected,requests=[],sockets=[],hints=0,timers=new Map(),seq=0;
+const events=()=>({listeners:new Map(),addEventListener(k,f){this.listeners.set(k,f)},removeEventListener(k,f){if(this.listeners.get(k)===f)this.listeners.delete(k)},fire(k){this.listeners.get(k)?.()}});
+const window=events(),document=Object.assign(events(),{visibilityState:'visible'}),navigator={onLine:true},location={protocol:'https:',host:'example.test'};
+const setTimeout=(f,ms)=>{const id=++seq;timers.set(id,{f,ms});return id},clearTimeout=id=>timers.delete(id);
+const runTimer=ms=>{const pair=[...timers].find(([,t])=>t.ms===ms);assert.ok(pair,`No timer ${ms}`);timers.delete(pair[0]);pair[1].f()};
+class Socket{static OPEN=1;readyState=0;sent=[];constructor(url){this.url=url;sockets.push(this)}send(v){this.sent.push(JSON.parse(v))}open(){this.readyState=1;this.onopen?.()}message(v){this.onmessage?.({data:JSON.stringify(v)})}close(){this.readyState=3;this.onclose?.()} }
+let fail=false;const api=async(path,body,options)=>{requests.push({path,body,signal:options.signal});if(fail)throw Error('fake error');return {ticket:'a'.repeat(64)}};
+const react={useRef:current=>({current}),useState:v=>{connected=v;return [v,x=>connected=x]},useEffect:f=>{teardown=f()}};
+const m={exports:{}};const code=ts.transpileModule(fs.readFileSync(require('path').join(__dirname,'../FRONTEND/src/boardHintsV2930.ts'),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+new Function('require','module','exports','window','document','navigator','location','WebSocket','setTimeout','clearTimeout',code)(x=>x==='react'?react:{api},m,m.exports,window,document,navigator,location,Socket,setTimeout,clearTimeout);
+const flush=async()=>{await Promise.resolve();await Promise.resolve()};
+(async()=>{const {useBoardHints,hintRetryDelay,fallbackPollMs}=m.exports;eq(fallbackPollMs(false),1800);eq(fallbackPollMs(true),5000);eq(hintRetryDelay(1),2000);eq(hintRetryDelay(3),8000);eq(hintRetryDelay(99),30000);
+const hook=useBoardHints(7,()=>hints++,true,2);await flush();eq(requests[0].path,'/lessons/7/hint-ticket');eq(sockets.length,1);const a=sockets[0];eq(a.url,'wss://example.test/live');hook.hint();eq(a.sent.length,0);a.open();eq(a.sent[0].type,'admit');a.message({type:'changed'});eq(hints,0);a.message({type:'ready'});eq(connected,true);eq(hints,1);hook.hint();eq(a.sent[1].type,'changed');a.message({type:'changed'});eq(hints,2);a.close();eq(connected,false);runTimer(2000);await flush();eq(sockets.length,2);navigator.onLine=false;window.fire('offline');eq(sockets[1].readyState,3);eq(timers.size,0);navigator.onLine=true;window.fire('online');await flush();eq(sockets.length,3);eq(requests.length,3);runTimer(8000);eq(sockets[2].readyState,3);eq(connected,false);fail=true;runTimer(2000);await flush();eq(requests.length,4);eq(sockets.length,3);eq([...timers.values()].some(t=>t.ms===4000),true);teardown();eq(timers.size,0);eq(window.listeners.size,0);eq(document.listeners.size,0);console.log(`${n}/${n} isolated hook lifecycle assertions passed`);})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,22 @@
+/* Shared title and compact rename modal. Full touch layout is a separate phase. */
+.lb-online-board.wb-shell>.wb-header.gm296-header.gm2910-header{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gm2910-left,.gm2910-right{display:flex;align-items:center;gap:8px;min-width:0}.gm2910-right{justify-content:flex-end;flex-wrap:wrap}.gm2910-left .wb-brand{flex:none;width:34px;height:34px;padding:0}.gm2910-project{font-size:12px;color:#63748a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gm2910-title{min-width:0;display:flex;justify-content:center;align-items:center;gap:6px;font:500 17px/1.4 system-ui,sans-serif;color:#24354c}.gm2910-title>span,.gm2910-title button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.wb-header .gm2910-title button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;max-width:100%;font:inherit;border:1px solid transparent;background:transparent;padding:5px 8px}.gm2910-title svg{flex:none;opacity:.55}.wb-header .gm2910-title button:hover{background:#f1f5fa;border-color:#dce2eb}.gm2910-title button:hover svg{opacity:1}.gm2910-right>.wb-save-status{margin:0;max-width:200px;color:#526173;text-align:right}.gm2910-right>button{white-space:nowrap;min-height:34px}.gm2910-rename{width:min(590px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid #dce2eb;border-radius:6px;background:white;color:#24354c;box-shadow:0 18px 55px #14294b44;font:14px/1.5 system-ui,sans-serif}.gm2910-rename::backdrop{background:#15233d99;backdrop-filter:blur(2px)}.gm2910-rename header,.gm2910-rename footer{display:flex;align-items:center;gap:12px;padding:18px 24px}.gm2910-rename header{justify-content:space-between;border-bottom:1px solid #e1e6ed}.gm2910-rename h2{margin:0;font-size:20px;font-weight:550}.gm2910-rename-body{padding:24px;display:grid;gap:7px}.gm2910-rename-body label{font-weight:600}.gm2910-rename-body input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #aebccd;border-radius:4px;font:inherit;color:inherit;background:white}.gm2910-rename-body p{color:#a32626;margin:0}.gm2910-rename footer{border-top:1px solid #e1e6ed}.wb-shell .gm2910-rename button{font:inherit;border:1px solid #dce2eb;background:white;border-radius:4px;padding:8px 16px;color:#24354c;cursor:pointer}.wb-shell .gm2910-rename header button{border:0;padding:2px 8px;font-size:20px}.wb-shell .gm2910-rename button.gm2910-primary{background:#24569a;color:white;border-color:#24569a}.wb-shell .gm2910-rename button:disabled{opacity:.45;cursor:default}
+@media(max-width:1499px){.lb-online-board.wb-shell>.wb-header.gm296-header.gm2910-header{grid-template-columns:repeat(3,minmax(0,1fr))}.gm2910-project{max-width:130px}.gm2910-right>.wb-save-status{max-width:145px}}
+@media(max-width:800px){.gm2910-project{display:none}.gm2910-title{font-size:14px}.gm2910-right{gap:5px}.gm2910-right>.wb-save-status{max-width:125px;font-size:10px}}
+@media(max-width:1000px){.lb-online-board.wb-shell>.wb-header.gm296-header.gm2910-header{grid-template-columns:40px minmax(0,1fr) 40px;gap:5px}.gm2910-left{grid-column:1;grid-row:1}.gm2910-project{display:none}.gm2910-title{grid-column:2;grid-row:1;justify-content:center}.gm2910-right{grid-column:1/-1;grid-row:2;justify-content:flex-end}}
+@media(max-width:600px){.gm2910-rename header,.gm2910-rename footer,.gm2910-rename-body{padding:16px}}
+
+/* v2.9.12: center the visible title text, not the title-plus-pencil group.
+   The same symmetric tracks center the desktop drawing tools. */
+.lb-online-board.wb-shell > .wb-header.gm296-header.gm2910-header {width:100%;box-sizing:border-box;align-items:center;}
+.lb-online-board .gm2910-title {text-align:center;justify-content:center;}
+.lb-online-board .wb-header .gm2910-title button {position:relative;box-sizing:border-box;padding:5px 27px;max-width:100%;}
+.lb-online-board .gm2910-title button > svg {position:absolute;right:6px;top:50%;transform:translateY(-50%);}
+.lb-online-board .gm2910-right > .wb-save-status {min-width:0;overflow-wrap:anywhere;}
+@media(min-width:851px){
+ .lb-online-board.wb-shell .gm17-controls .gm17-toolbar {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);}
+}
+@media(max-width:850px){
+ /* Preserve wrapping but ensure the primary tools are independently centered. */
+ .lb-online-board.wb-shell .gm17-controls .gm17-toolbar .gm17-primary {flex-basis:100%;justify-content:center;}
+}

@@ -1,0 +1,32 @@
+PASS defaults normalise
+PASS trim name
+PASS reject name
+PASS reject mark
+PASS reject accent
+PASS reject welcome
+PASS reject help
+PASS reject malformed 0
+PASS reject malformed 1
+PASS reject malformed 2
+PASS reject malformed 3
+PASS reject malformed 4
+PASS reject malformed 5
+PASS reject malformed 6
+PASS approved #24569a
+PASS approved #174d48
+PASS approved #34446e
+PASS approved #693c75
+PASS approved #374151
+PASS UTF8 length
+PASS guest allowlist
+PASS no staff help to guest
+PASS staff version
+PASS null branding defaults
+PASS role admin true
+PASS role admin false
+PASS role tutor true
+PASS role student true
+PASS role admin "1"
+PASS role admin "true"
+PASS anonymous denied
+31 assertions passed

@@ -1,0 +1,60 @@
+PASS real server health
+PASS wrong origin rejected
+PASS wrong path rejected
+PASS unknown ticket rejected
+PASS malformed ticket rejected
+PASS unadmitted sender rejected
+PASS single-use ticket replay rejected by fixture
+PASS 1 classroom pairs, bidirectional hints, no cross-lesson delivery or echo
+PASS 5 classroom pairs, bidirectional hints, no cross-lesson delivery or echo
+PASS 10 classroom pairs, bidirectional hints, no cross-lesson delivery or echo
+PASS revoked guest socket closed; registered peer unaffected
+PASS revoked guest cannot reconnect
+PASS remaining peer does not echo
+PASS malformed JSON ends authorized connection
+PASS scene payload type rejected
+PASS operational metrics: exact hint totals, final zero gauges, rejection counters and fixed schema
+{"metricWindows":2,"hintAccepted":81,"hintQueued":80,"admissions":37,"lastActive":0,"lastAdmitted":0}
+{
+  "testLayer": "real Node/TCP websocket + synthetic HTTP authorization fixture",
+  "passed": 16,
+  "results": [
+    {
+      "classrooms": 1,
+      "connections": 2,
+      "hints": 5,
+      "admissionBatchMs": 11.96,
+      "hintP50Ms": 0.8,
+      "hintP95Ms": 0.96,
+      "hintMaxMs": 0.96,
+      "apiAdmissions": 2,
+      "apiChecks": 2
+    },
+    {
+      "classrooms": 5,
+      "connections": 10,
+      "hints": 25,
+      "admissionBatchMs": 21.57,
+      "hintP50Ms": 0.64,
+      "hintP95Ms": 0.84,
+      "hintMaxMs": 0.93,
+      "apiAdmissions": 10,
+      "apiChecks": 10
+    },
+    {
+      "classrooms": 10,
+      "connections": 20,
+      "hints": 50,
+      "admissionBatchMs": 28.5,
+      "hintP50Ms": 0.71,
+      "hintP95Ms": 1.2,
+      "hintMaxMs": 1.31,
+      "apiAdmissions": 20,
+      "apiChecks": 20
+    }
+  ],
+  "guestRevocationMs": 1999.08,
+  "fixtureAdmissions": 37,
+  "fixtureChecks": 34,
+  "fixtureDenials": 4
+}

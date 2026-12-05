@@ -1,0 +1,13 @@
+PASS optional password field hidden
+PASS inline role saved through existing API
+PASS copy link works without persistent raw token
+PASS generate and copy new password; save without retrieval
+PASS role change preserves password
+PASS disable password maps to clear_password
+PASS unsaved changes discarded only after confirmation
+PASS desktop participant identity remains readable
+PASS narrow-screen participant row
+PASS no browser errors
+PASS Reviewer icon controls activate pen/text through mock editor
+PASS Reader hides annotation tools and switches to hand
+PASS Reader retains navigation controls without browser errors

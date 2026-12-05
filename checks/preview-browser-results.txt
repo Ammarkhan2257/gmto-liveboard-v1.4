@@ -1,0 +1,6 @@
+PASS first authorized preview loads and renders
+PASS project revisit revalidates and reuses without rendering
+PASS changed revision rerenders
+PASS denied revalidation hides cached image
+PASS viewer mismatch hides image
+PASS no browser exceptions

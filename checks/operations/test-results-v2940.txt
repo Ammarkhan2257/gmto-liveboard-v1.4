@@ -1,0 +1,27 @@
+test_backup_and_verify (__main__.Operations.test_backup_and_verify) ... ok
+test_backup_link (__main__.Operations.test_backup_link) ... ok
+test_backup_no_overwrite (__main__.Operations.test_backup_no_overwrite) ... ok
+test_bad_metadata (__main__.Operations.test_bad_metadata) ... ok
+test_case_collision (__main__.Operations.test_case_collision) ... ok
+test_corrupt_source (__main__.Operations.test_corrupt_source) ... ok
+test_disposable_restore_drill (__main__.Operations.test_disposable_restore_drill) ... ok
+test_fk_violation_rejected (__main__.Operations.test_fk_violation_rejected) ... ok
+test_hash_mismatch (__main__.Operations.test_hash_mismatch) ... ok
+test_incomplete (__main__.Operations.test_incomplete) ... ok
+test_missing_file (__main__.Operations.test_missing_file) ... ok
+test_modified_file (__main__.Operations.test_modified_file) ... ok
+test_nonexistent_source_not_created (__main__.Operations.test_nonexistent_source_not_created) ... ok
+test_package (__main__.Operations.test_package) ... ok
+test_preflight_overlapping (__main__.Operations.test_preflight_overlapping) ... ok
+test_preflight_read_only (__main__.Operations.test_preflight_read_only) ... ok
+test_symlink (__main__.Operations.test_symlink) ... ok
+test_tampered_aux_file (__main__.Operations.test_tampered_aux_file) ... ok
+test_unexpected_file (__main__.Operations.test_unexpected_file) ... ok
+test_unrelated_db (__main__.Operations.test_unrelated_db) ... ok
+test_unsafe_manifest (__main__.Operations.test_unsafe_manifest) ... ok
+test_wal_committed_and_uncommitted (__main__.Operations.test_wal_committed_and_uncommitted) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.142s
+
+OK

@@ -1,0 +1,13 @@
+PASS 102 local modules/styles; no missing import
+PASS 34 stylesheets parsed; 1952 CSS rules
+PASS visual override loaded last in online source graph
+PASS 63 distinct path geometries and valid command alphabet
+PASS shared decorative SVG access contract
+PASS four UI components share the icon system and literal icon references resolve
+PASS 80 scoped visual rules; responsive, focus and reduced motion contract
+PASS contrast #23354d / #ffffff 12.44:1
+PASS contrast #53647a / #ffffff 6.05:1
+PASS contrast #53647a / #f6f8fb 5.69:1
+PASS contrast #24569a / #ffffff 7.31:1
+PASS contrast #24569a / #e9f1fc 6.42:1
+PASS contrast #3978cb / #ffffff 4.45:1

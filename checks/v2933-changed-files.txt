@@ -1,0 +1,11 @@
+BACKEND/app/Http/Controllers/LiveBoardAccountController.php
+BACKEND/app/Http/Controllers/LiveBoardGuestController.php
+BACKEND/app/Http/Controllers/LiveBoardHintController.php
+BACKEND/app/Http/Controllers/LiveBoardOrganisationController.php
+BACKEND/app/Http/Controllers/LiveBoardPersonalController.php
+BACKEND/app/Support/LiveBoardGuestSecurity.php
+BACKEND/database/migrations/2026_12_04_000333_add_liveboard_guest_security.php
+BACKEND/routes/liveboard-organisation.php
+FRONTEND/src/BoardPeople.tsx
+FRONTEND/src/OrganisationSettings.tsx
+FRONTEND/src/gmto-organisation-v2924.css

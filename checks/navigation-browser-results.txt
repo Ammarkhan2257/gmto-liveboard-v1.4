@@ -1,0 +1,12 @@
+PASS rendered dashboard board link has safe new-tab attributes
+PASS project stays in current view
+PASS list view new-tab attributes
+PASS new board explicit new-tab link
+PASS recent-board link attributes
+PASS simulated direct board route and title
+PASS direct board skips dashboard queries
+PASS retry retains same operation ID and acknowledges save
+PASS offline draft sends no save requests
+PASS online recovery resumes autosave
+PASS denied simulated deep link returns to dashboard with error
+PASS no browser exceptions

@@ -1,0 +1,24 @@
+✔ history accepted (1.569866ms)
+✔ reject history crossPage (0.291201ms)
+✔ reject history wrongRetention (0.09293ms)
+✔ reject history badOrder (0.107833ms)
+✔ reject history missingCurrent (0.176166ms)
+✔ reject history badProvenance (0.082985ms)
+✔ reject history oversized (0.107813ms)
+✔ verified preview (5.741319ms)
+✔ reject preview page (0.415659ms)
+✔ reject preview revision (0.173973ms)
+✔ reject preview future (0.106451ms)
+✔ reject preview tampered (0.928645ms)
+✔ reject preview badHash (0.386976ms)
+✔ reject preview invalidScene (0.156116ms)
+✔ restore permits clean exact revision only (0.169446ms)
+✔ restore request carries expected version and fingerprint (1.305476ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.676292

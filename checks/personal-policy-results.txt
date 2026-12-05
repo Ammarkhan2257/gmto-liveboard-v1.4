@@ -1,0 +1,40 @@
+PASS role admin
+PASS stale admin
+PASS disabled admin
+PASS role tutor
+PASS stale tutor
+PASS disabled tutor
+PASS role student
+PASS stale student
+PASS disabled student
+PASS role guest
+PASS stale guest
+PASS disabled guest
+PASS anonymous
+PASS missing generation
+PASS trim name
+PASS unicode name
+PASS invalid name 0
+PASS invalid name 1
+PASS invalid name 2
+PASS invalid name 3
+PASS invalid name 4
+PASS invalid name 5
+PASS timezone UTC
+PASS timezone Asia/Karachi
+PASS timezone Europe/London
+PASS timezone America/Toronto
+PASS timezone Asia/Kolkata
+PASS automatic
+PASS invalid timezone
+PASS valid password 0
+PASS valid password 1
+PASS valid password 2
+PASS invalid password 0
+PASS invalid password 1
+PASS invalid password 2
+PASS invalid password 3
+PASS invalid password 4
+PASS invalid password 5
+PASS response allowlist
+39 assertions passed

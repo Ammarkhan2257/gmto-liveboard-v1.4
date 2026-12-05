@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+root=Path(sys.argv[1]); fixture=sys.argv[2]; css=root/'src'
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage']);errors=[]
+ def setup(search=''):
+  a=b.new_page(viewport={'width':1280,'height':800});a.set_default_timeout(7000);a.on('pageerror',lambda e:errors.append(str(e)));a.set_content('<div id="root"></div>');a.evaluate('(s)=>window.fixtureSearch=s',search)
+  for f in ['online.css','gmto-dashboard-v2913.css','gmto-smart-dashboard.css','gmto-navigation-v2928.css']:a.add_style_tag(path=str(css/f))
+  a.add_script_tag(path=str(root/'node_modules/react/umd/react.development.js'));a.add_script_tag(path=str(root/'node_modules/react-dom/umd/react-dom.development.js'));a.add_script_tag(path=fixture);return a
+ a=setup();link=a.get_by_role('link',name='Open Lesson 11 in new tab');link.wait_for();assert link.get_attribute('target')=='_blank' and link.get_attribute('rel')=='noopener noreferrer' and link.get_attribute('href')=='/?online=1&board=11';print('PASS rendered dashboard board link has safe new-tab attributes',flush=True)
+ a.get_by_role('button',name='Physics project',exact=False).first.click();a.get_by_role('link',name='Open Lesson 11 in new tab').wait_for();assert len(a.context.pages)==1 and a.url=='about:blank';print('PASS project stays in current view',flush=True)
+ a.get_by_role('button',name='List view').click();assert a.locator('.gm-board-grid.list .gm-board-open').first.get_attribute('target')=='_blank';print('PASS list view new-tab attributes',flush=True)
+ a.get_by_role('button',name='New board',exact=True).click();a.get_by_placeholder('Physics Lesson 1').fill('New lesson');a.get_by_role('button',name='Create board',exact=True).click();link=a.get_by_role('link',name='Open board in new tab',exact=False);link.wait_for();assert link.get_attribute('href')=='/?online=1&board=14' and len(a.context.pages)==1;print('PASS new board explicit new-tab link',flush=True)
+ a.get_by_role('button',name='Home',exact=True).click();r=a.locator('.gm-smart-recent-list a').first;r.wait_for();assert r.get_attribute('target')=='_blank' and r.get_attribute('href')=='/?online=1&board=12';print('PASS recent-board link attributes',flush=True);a.close()
+ q=setup('?online=1&board=11');q.wait_for_selector('[data-testid=mock-canvas]');assert q.title()=='Lesson 11 | GMTO LiveBoard' and q.evaluate('fixtureRoute')=={'board':11,'page':110};print('PASS simulated direct board route and title',flush=True)
+ assert not q.evaluate('calls.some(c=>c.p==="/rooms"||c.p==="/users"||c.p.startsWith("/boards?")||c.p==="/dashboard")');print('PASS direct board skips dashboard queries',flush=True)
+ q.evaluate('window.failSaves=1;window.edit()');q.wait_for_function('calls.some(c=>c.p==="/pages/110"&&c.d)',timeout=8000);q.wait_for_function('calls.filter(c=>c.p==="/pages/110"&&c.d).length>=2',timeout=12000);ops=q.evaluate('calls.filter(c=>c.p==="/pages/110"&&c.d).map(c=>c.d.operation)');assert ops[0]==ops[1];q.get_by_text('Saved on server',exact=False).first.wait_for();print('PASS retry retains same operation ID and acknowledges save',flush=True)
+ q.evaluate('Object.defineProperty(navigator,"onLine",{configurable:true,get:()=>false});window.dispatchEvent(new Event("offline"));window.edit()');before=q.evaluate('calls.filter(c=>c.p==="/pages/110"&&c.d).length');q.wait_for_timeout(3500);assert q.evaluate('calls.filter(c=>c.p==="/pages/110"&&c.d).length')==before;print('PASS offline draft sends no save requests',flush=True);q.evaluate('Object.defineProperty(navigator,"onLine",{configurable:true,get:()=>true});window.dispatchEvent(new Event("online"))');q.wait_for_function(f'calls.filter(c=>c.p==="/pages/110"&&c.d).length>{before}',timeout=5000);print('PASS online recovery resumes autosave',flush=True);q.close()
+ q=setup('?online=1&board=99');q.get_by_text('No access',exact=False).wait_for();assert q.evaluate('fixtureRoute.board===null');print('PASS denied simulated deep link returns to dashboard with error',flush=True);q.close()
+ assert not errors,errors;print('PASS no browser exceptions',flush=True);b.close()

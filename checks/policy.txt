@@ -1,0 +1,15 @@
+PASS staff may delegate
+PASS student cannot delegate
+PASS guest cannot self-promote
+PASS staff may reclaim
+PASS staff may revoke
+PASS student cannot revoke
+PASS delegated guest updates
+PASS delegated guest stops
+PASS wrong guest denied
+PASS wrong lease denied
+PASS expired session denied
+PASS former presenter denied after handoff
+PASS ungranted student denied
+PASS staff lease valid
+PASS unknown action denied

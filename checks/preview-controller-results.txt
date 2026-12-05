@@ -1,0 +1,13 @@
+PASS full authorized preview
+PASS first preview reads scene
+PASS private no-store response
+PASS same revision omits scene
+PASS unchanged path never selects scene
+PASS changed page or revision returns full data
+PASS changed page or revision returns full data
+PASS legacy request returns full data
+PASS denied request 403 reads no scene
+PASS denied request 401 reads no scene
+PASS denied request 404 reads no scene
+PASS missing page does not reuse old cache
+12/12 isolated controller assertions passed

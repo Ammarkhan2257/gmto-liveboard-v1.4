@@ -1,0 +1,3 @@
+PHP CLI unavailable; included guest-security-v2933.php has not been run.
+TypeScript compiler and complete installed frontend missing; no TS/Vite build.
+Installed Laravel, database, actual realtime network, and device tests pending.

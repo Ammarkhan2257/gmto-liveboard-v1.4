@@ -1,0 +1,13 @@
+Baseline v2.9.34 SHA256 00760c70b51af0c73c712fe789580c056d8d805eff836208317842df027a489f
+PASS 91 source files identical; 5 modified, 6 added, 0 removed.
+MODIFIED BACKEND/app/Http/Controllers/LiveBoardController.php
+MODIFIED BACKEND/app/Http/Controllers/LiveBoardGuestController.php
+MODIFIED BACKEND/app/Http/Controllers/LiveBoardProjectController.php
+MODIFIED BACKEND/app/Http/Controllers/LiveBoardTemplateController.php
+MODIFIED FRONTEND/src/OnlineApp.tsx
+ADDED BACKEND/app/Support/LiveBoardAssetCodec.php
+ADDED BACKEND/app/Support/LiveBoardAssets.php
+ADDED BACKEND/config/liveboard_assets.php
+ADDED BACKEND/database/migrations/2026_12_04_000335_create_liveboard_assets.php
+ADDED BACKEND/tests/Feature/LiveBoardAssetStorageTest.php
+ADDED FRONTEND/src/assetDeltaV2935.ts

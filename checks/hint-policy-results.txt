@@ -1,0 +1,1 @@
+25/25 PHP hint-policy assertions passed

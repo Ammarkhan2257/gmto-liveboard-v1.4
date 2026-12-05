@@ -1,0 +1,13 @@
+PASS unpin with server readback
+PASS pin with server readback
+PASS recent board opens recorded
+PASS cancel clear
+PASS clear history
+PASS unread readback
+PASS publish confirmation and literal text
+PASS withdrawal
+PASS failed mutation preserves server state and error
+PASS read failure and retry
+PASS account switch hides prior data
+PASS tutor controls and mobile width
+PASS no browser exceptions

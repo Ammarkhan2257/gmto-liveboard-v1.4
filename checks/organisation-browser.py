@@ -1,0 +1,15 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+root=Path(sys.argv[1]);fixture=sys.argv[2];preview=sys.argv[3];errors=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+ def setup(width=1000,fail=False):
+  a=b.new_page(viewport={'width':width,'height':1100});a.set_default_timeout(4000);a.on('pageerror',lambda e:errors.append(str(e)));a.set_content('<div class="gm-dashboard-v2913"><div id="root"></div></div><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:white}</style>');
+  for css in ['online.css','gmto-dashboard-v2913.css','gmto-organisation-v2924.css']:a.add_style_tag(path=str(root/'src'/css))
+  a.add_script_tag(path=str(root/'node_modules/react/umd/react.development.js'));a.add_script_tag(path=str(root/'node_modules/react-dom/umd/react-dom.development.js'));a.evaluate(f'window.failLoad={str(fail).lower()}');a.add_script_tag(path=fixture);return a
+ def btn(a,n):return a.get_by_role('button',name=n,exact=True)
+ def ready(a):a.get_by_label('Organisation name').wait_for()
+ a=setup();ready(a);assert btn(a,'Save settings').is_disabled();print('PASS unchanged save blocked');a.get_by_label('Organisation name').fill('GMTO Demo');assert a.get_by_text('GMTO Demo',exact=True).count()==1;print('PASS live preview');assert btn(a,'Save settings').is_disabled();print('PASS password required');a.get_by_label('Administrator password').fill('wrong');btn(a,'Save settings').click();a.get_by_role('alert').wait_for();assert a.get_by_label('Administrator password').input_value()=='';print('PASS error and password cleared');a.get_by_label('Administrator password').fill('test-password');btn(a,'Save settings').click();a.get_by_text('Organisation settings saved.').wait_for();assert a.evaluate('saved.name')=='GMTO Demo' and a.evaluate('saved.version')==2;print('PASS saved values callback');assert btn(a,'Save settings').is_disabled();print('PASS saved state clean');a.screenshot(path=preview,full_page=True);a.close()
+ a=setup();ready(a);a.get_by_label('Guest welcome message').fill('New welcome');a.get_by_label('Administrator password').fill('test-password');a.evaluate('window.stale=true');btn(a,'Save settings').click();a.get_by_role('alert').wait_for();assert a.evaluate('state.version')==1;print('PASS mocked stale write rejection');a.once('dialog',lambda d:d.dismiss());btn(a,'Close').click();assert not a.evaluate('!!window.fixtureClosed');print('PASS unsaved cancellation');a.once('dialog',lambda d:d.accept());btn(a,'Close').click();assert a.evaluate('window.fixtureClosed');print('PASS confirmed discard');a.close()
+ a=setup(390,True);a.get_by_text('Settings unavailable.').wait_for();a.evaluate('window.failLoad=false');btn(a,'Retry').click();ready(a);assert a.evaluate('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth+1');print('PASS recovery and phone width');a.close();assert not errors,errors;print('PASS no uncaught browser errors');b.close()

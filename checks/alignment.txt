@@ -1,0 +1,1 @@
+PASS 88 isolated Chromium layout cases: 11 widths × 4 roles × 2 title lengths; title and primary tool-group centers within 1.1 CSS px; no title overlap or document horizontal overflow.

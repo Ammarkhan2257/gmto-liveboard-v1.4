@@ -1,0 +1,18 @@
+PASS portrait fits wider presenter viewport and preserves center
+PASS landscape fits vertically
+PASS actual size returns original viewport
+PASS missing peer preserves legacy zoom
+PASS larger viewport does not upscale
+PASS zero-size viewport ignored
+PASS non-finite viewport ignored
+PASS bad peer bounds ignored
+PASS zoom lower bound respected
+PASS presence zoom changes normalized correctly
+PASS offline shown
+PASS dirty offline shown
+PASS connection error allows retry
+PASS blocked dirty permits export only
+PASS blocked clean does not offer retry
+PASS normal saved no recovery
+PASS normal saving no recovery
+17 assertions groups passed

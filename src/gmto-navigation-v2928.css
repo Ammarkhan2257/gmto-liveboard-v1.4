@@ -1,0 +1,5 @@
+.gm-dashboard-v2913 a.gm-board-open,.gm-dashboard-v2913 a.gm-recent-open{color:inherit;text-decoration:none;cursor:pointer}
+.gm-dashboard-v2913 a.gm-board-open:focus-visible,.gm-dashboard-v2913 a.gm-recent-open:focus-visible{outline:2px solid #24569a;outline-offset:2px}
+.gm-dashboard-v2913 a[aria-disabled=true]{cursor:default;opacity:.65}
+.gm-dashboard-v2913 .gm-created-link{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid #c8d0da;border-radius:6px;background:#f8fafc}
+.gm-dashboard-v2913 .gm-created-link a{font-weight:600;color:#24569a}

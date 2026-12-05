@@ -1,0 +1,13 @@
+19/19 board grant and lease assertions passed
+✔ v2934/CHECKS/board-grant.test.mjs (131.082585ms)
+✔ valid for five seconds from start, not receipt (1.126093ms)
+✔ expired lease prevents send and receive (0.243548ms)
+✔ admission requires room, user and generation (0.354926ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.198253

@@ -1,0 +1,12 @@
+test_invalid_port (__main__.Health.test_invalid_port) ... ok
+test_live_and_private (__main__.Health.test_live_and_private) ... ok
+test_missing_db_not_created (__main__.Health.test_missing_db_not_created) ... ok
+test_realtime_invalid_response (__main__.Health.test_realtime_invalid_response) ... ok
+test_redirect_not_followed (__main__.Health.test_redirect_not_followed) ... ok
+test_sqlite_metadata (__main__.Health.test_sqlite_metadata) ... ok
+test_unrelated_db (__main__.Health.test_unrelated_db) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.518s
+
+OK

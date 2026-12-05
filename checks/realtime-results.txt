@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: valid for five seconds from start, not receipt
+ok 1 - valid for five seconds from start, not receipt
+  ---
+  duration_ms: 0.797439
+  type: 'test'
+  ...
+# Subtest: expired lease prevents send and receive
+ok 2 - expired lease prevents send and receive
+  ---
+  duration_ms: 0.137897
+  type: 'test'
+  ...
+# Subtest: admission requires room, user and generation
+ok 3 - admission requires room, user and generation
+  ---
+  duration_ms: 0.279741
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.175673

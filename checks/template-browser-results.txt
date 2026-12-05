@@ -1,0 +1,13 @@
+PASS eight templates from server catalogue
+PASS subject filter
+PASS combined search
+PASS empty search
+PASS active destination only and project preselected
+PASS explicit confirmation resets on edit
+PASS confirmed creation, correct payload and single submission
+PASS catalogue failure and retry
+PASS failed creation blocks unsafe retry
+PASS close after error
+PASS mobile width and no valid project
+PASS Escape dismissal
+PASS no browser exceptions

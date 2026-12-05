@@ -1,0 +1,5 @@
+PASS scope: 104 unchanged; 5 modified; 3 new; zero removed
+PASS editor/saving/API/permissions logic byte-identical apart from stylesheet import
+PASS ClassroomDock.tsx non-icon logic unchanged
+PASS BoardPeople.tsx non-icon logic unchanged
+PASS whiteboard tools, handlers, guest modes, menus and shortcuts unchanged except icon rendering

@@ -1,0 +1,12 @@
+BACKEND/app/Http/Controllers/LiveBoardGuestController.php
+BACKEND/app/Http/Controllers/LiveBoardHintController.php
+BACKEND/app/Support/LiveBoardHintPolicy.php
+BACKEND/database/migrations/2026_12_04_000330_create_liveboard_hint_tickets.php
+BACKEND/routes/liveboard-account.php
+BACKEND/routes/liveboard-guests.php
+BACKEND/routes/liveboard-realtime-access.php
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/boardHintsV2930.ts
+FRONTEND/src/onlineApi.ts
+REALTIME/board-grant.mjs
+REALTIME/server.mjs

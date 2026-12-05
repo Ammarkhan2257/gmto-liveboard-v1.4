@@ -1,0 +1,2 @@
+PASS 648 exact semantic checks (canonical scene keys, repeated raw scenes, PDF images and post-read guard)
+{"fixtureElements":3500,"fixtureBytes":1979876,"unchangedEvents":30,"originalCanonicalisations":30,"newCanonicalisations":0,"originalMs":641.14,"fastPathMs":2.85,"note":"Synthetic local Node repeated identical raw scene events only; excludes Excalidraw serialization, rendering, network and save latency."}

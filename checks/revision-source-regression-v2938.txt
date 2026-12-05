@@ -1,0 +1,10 @@
+test_append_restore (__main__.Checks.test_append_restore) ... ok
+test_client_safety (__main__.Checks.test_client_safety) ... ok
+test_migration_no_rewrite (__main__.Checks.test_migration_no_rewrite) ... ok
+test_staff_routes (__main__.Checks.test_staff_routes) ... ok
+test_stale_save_barrier (__main__.Checks.test_stale_save_barrier) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

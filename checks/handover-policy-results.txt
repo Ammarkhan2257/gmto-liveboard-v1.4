@@ -1,0 +1,30 @@
+PASS valid handover
+PASS unauthenticated
+PASS nonadmin
+PASS disabled admin
+PASS active source
+PASS unknown source
+PASS student source
+PASS disabled target
+PASS unknown target
+PASS admin target
+PASS same tutor
+PASS string database disabled
+PASS unknown not disabled
+PASS valid selection
+PASS empty
+PASS duplicate
+PASS over limit
+PASS max selection
+PASS negative
+PASS string not integer
+PASS stable order
+PASS different source
+PASS different target
+PASS membership change invalidates preview
+PASS board count change
+PASS archive count change
+PASS guest setting count change
+PASS rename invalidates preview
+PASS different selection
+29 assertions passed

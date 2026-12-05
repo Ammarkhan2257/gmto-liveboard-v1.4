@@ -1,0 +1,10 @@
+Static representative DOM fixture using new CSS in Chromium (not actual React UI or Excalidraw).
+PASS 320x640 touch phone
+PASS 390x844 touch phone
+PASS 430x932 touch phone
+PASS 873x393 touch landscape phone
+PASS 873x393 non-touch: new CSS inactive
+PASS 768x1024 touch tablet: new CSS inactive
+PASS 1024x768 touch tablet: new CSS inactive
+PASS 1440x900 desktop: new CSS inactive
+Phone cases verified hidden secondary header/menu only in clean focus class, 44px focus exit target, no horizontal overflow in fixture and secondary header visible after focus class removal.

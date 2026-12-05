@@ -1,0 +1,30 @@
+PASS exact native bytes, duplicated image, new inline image, metadata and fingerprint
+PASS legacy full and conditional null unchanged
+PASS different page
+PASS different base revision
+PASS same or stale response revision
+PASS missing cached image
+PASS wrong image bytes
+PASS mime mismatch
+PASS malformed hash
+PASS incorrect scene fingerprint
+PASS duplicate placeholder
+PASS missing placeholder
+PASS unlisted placeholder
+PASS changed unrelated scene
+PASS prototype-key ref
+PASS missing manifest
+PASS oversize base
+PASS oversize hydrated scene
+PASS input snapshots unchanged
+PASS fixture wire bytes reduced
+{"passed":20,"fullBytes":41516,"partialBytes":9149,"bytesSaved":32367,"reductionPercent":77.96,"note":"Synthetic scene/response fixture; not measured production or PHP delivery."}
+✔ v2938/CHECKS/asset-delta-v2935.test.mjs (183.678979ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.718887

@@ -1,0 +1,35 @@
+PASS random token format
+PASS different tokens
+PASS hash-only storage format
+PASS deterministic digest
+PASS reject noncanonical token
+PASS reject trailing newline
+PASS reject short token
+PASS pending
+PASS expiry boundary
+PASS invalid expiry fails closed
+PASS revoked
+PASS delivery failed
+PASS accepted
+PASS resend after cooldown
+PASS resend cooldown
+PASS resend boundary
+PASS no resend after acceptance
+PASS invalid issuance fails closed
+PASS revoked may be reissued explicitly
+PASS short password rejected
+PASS minimum length
+PASS bcrypt byte boundary
+PASS long password rejected
+PASS multibyte byte cap
+PASS null byte rejected
+PASS HTTPS trusted URL
+PASS local HTTP test
+PASS no production HTTP
+PASS no nonlocal HTTP
+PASS no user info
+PASS no query
+PASS no existing fragment
+PASS no whitespace
+PASS missing configured URL
+34 policy assertions passed. No Laravel/database tests executed here.

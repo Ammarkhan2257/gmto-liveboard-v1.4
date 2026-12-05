@@ -1,0 +1,1 @@
+8/8 real Chromium PNG encoder assertions passed; synthetic worksheet PNG chars old=22814 new=19234 (not a network benchmark).

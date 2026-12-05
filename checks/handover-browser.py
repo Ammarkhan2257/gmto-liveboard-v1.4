@@ -1,0 +1,19 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+root=Path(sys.argv[1]);fixture=Path(sys.argv[2]);preview=Path(sys.argv[3]);errors=[]
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])
+ def setup(width=1440,nonadmin=False):
+  page=b.new_page(viewport={'width':width,'height':1000});page.set_default_timeout(4000);page.on('pageerror',lambda e:errors.append(str(e)))
+  page.set_content('<div id="root"></div><style>body{margin:0;padding:24px}*{box-sizing:border-box}</style>')
+  for css in ['index.css','online.css','gmto-team-v2919.css','gmto-account-v2921.css','gmto-handover-v2922.css']:page.add_style_tag(path=str(root/'src'/css))
+  page.add_script_tag(path=str(root/'node_modules/react/umd/react.production.min.js'));page.add_script_tag(path=str(root/'node_modules/react-dom/umd/react-dom.production.min.js'));page.evaluate(f'window.nonAdmin={str(nonadmin).lower()}');page.add_script_tag(path=str(fixture));return page
+ def enter(page):
+  page.get_by_role('button',name='Project handover',exact=True).click();page.get_by_label('Suspended tutor',exact=True).select_option('4');page.get_by_label('Replacement tutor',exact=True).select_option('2');page.get_by_text('Physics teaching',exact=True).wait_for()
+ def review(page):
+  page.get_by_label('Physics teaching').check();page.get_by_label('Maths teaching').check();page.get_by_role('button',name='Review selected projects').click();page.get_by_role('heading',name='Review access changes').wait_for()
+ page=setup();enter(page);assert page.get_by_label('Suspended tutor').locator('option').count()==2;assert page.get_by_label('Replacement tutor').locator('option').count()==2;print('PASS only eligible source/target shown');assert page.get_by_role('button',name='Review selected projects').is_disabled();print('PASS explicit selection required');review(page);assert page.get_by_role('cell',name='Will be granted').count()==2;print('PASS batch impact preview');assert page.get_by_role('button',name='Confirm handover').is_disabled();print('PASS confirmation and password required');page.screenshot(path=str(preview),full_page=True);page.get_by_label('I authorise the replacement tutor',exact=False).check();page.get_by_label('Confirm administrator password').fill('fake-password');page.once('dialog',lambda d:d.dismiss());page.get_by_role('button',name='Confirm handover').click();assert page.evaluate("calls.filter(c=>c.path==='/handover/transfer').length")==0;print('PASS cancelled action sends no request');page.once('dialog',lambda d:d.accept());page.get_by_role('button',name='Confirm handover').click();page.get_by_text('Handover recorded for 2 project(s).').wait_for();page.get_by_text('No remaining assigned projects.').wait_for();assert page.get_by_role('cell',name='Former tutor',exact=True).count()==2;print('PASS transfer refresh and audit');page.close()
+ page=setup();enter(page);review(page);page.get_by_label('I authorise the replacement tutor',exact=False).check();page.get_by_label('Confirm administrator password').fill('fake-password');page.evaluate('window.stale=true');page.once('dialog',lambda d:d.accept());page.get_by_role('button',name='Confirm handover').click();page.get_by_role('alert').get_by_text('Preview is stale.',exact=False).wait_for();assert page.get_by_role('heading',name='Review access changes').count()==0;print('PASS stale response clears preview');page.close()
+ page=setup(390);enter(page);review(page);assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth');print('PASS narrow administration layout');page.close()
+ page=setup(nonadmin=True);page.wait_for_timeout(200);assert page.get_by_role('button',name='Project handover').count()==0;assert page.evaluate('calls.length')==0;print('PASS nonadmin navigation hidden');page.close();assert not errors,errors;print('PASS no uncaught browser exceptions');b.close()

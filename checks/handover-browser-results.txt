@@ -1,0 +1,10 @@
+PASS only eligible source/target shown
+PASS explicit selection required
+PASS batch impact preview
+PASS confirmation and password required
+PASS cancelled action sends no request
+PASS transfer refresh and audit
+PASS stale response clears preview
+PASS narrow administration layout
+PASS nonadmin navigation hidden
+PASS no uncaught browser exceptions

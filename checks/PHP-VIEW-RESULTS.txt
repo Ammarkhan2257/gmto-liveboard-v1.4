@@ -1,0 +1,9 @@
+PASS valid viewport and cursor
+PASS invalid page
+PASS inverted bounds
+PASS unbounded coordinates
+PASS invalid zoom
+PASS string coordinate
+PASS nonfinite
+PASS invalid shape
+PASS invalid cursor discarded

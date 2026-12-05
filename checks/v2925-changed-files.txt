@@ -1,0 +1,8 @@
+BACKEND/app/Http/Controllers/LiveBoardPersonalController.php
+BACKEND/app/Http/Middleware/LiveBoardAccountSession.php
+BACKEND/app/Support/LiveBoardPersonalPolicy.php
+BACKEND/database/migrations/2026_12_04_000325_add_liveboard_personal_settings.php
+BACKEND/routes/liveboard-personal.php
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/PersonalSettings.tsx
+FRONTEND/src/gmto-personal-v2925.css

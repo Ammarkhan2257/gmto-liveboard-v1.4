@@ -1,0 +1,7 @@
+BACKEND/app/Http/Controllers/LiveBoardDashboardController.php
+BACKEND/app/Support/LiveBoardDashboardPolicy.php
+BACKEND/database/migrations/2026_12_04_000326_create_liveboard_dashboard_tools.php
+BACKEND/routes/liveboard-dashboard.php
+FRONTEND/src/OnlineApp.tsx
+FRONTEND/src/SmartDashboard.tsx
+FRONTEND/src/gmto-smart-dashboard.css

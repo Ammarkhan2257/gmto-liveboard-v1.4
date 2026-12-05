@@ -1,0 +1,28 @@
+--- original/LiveBoardController.php
++++ new/LiveBoardController.php
+@@ -13,7 +13,7 @@
+  private function room(object $u,int $id,bool $manage=false,bool $lock=false):object {
+   $q=DB::table('lb_rooms')->where('id',$id);if($lock)$q->lockForUpdate();$room=$q->first();abort_unless($room,404);
+   abort_unless($u->role==='admin'||DB::table('lb_members')->where(['room_id'=>$id,'user_id'=>$u->id])->exists(),404);
+-  if($manage)abort_unless(in_array($u->role,['admin','tutor'],true),403);return $room;
++  if($manage)abort_unless(in_array($u->role,['admin','tutor'],true),403);if($manage||$lock)abort_if($room->project_archived_at!==null,409,'Restore the entire project before editing.');return $room;
+  }
+  private function lesson(object $u,int $id,bool $manage=false,bool $lock=false):array {
+   $l=DB::table('lb_lessons')->where('id',$id)->first();abort_unless($l,404);$room=$this->room($u,$l->room_id,$manage,$lock);
+@@ -48,7 +48,7 @@
+   $term=trim($v['q']??'');if($term!==''){$term=str_replace(['!','%','_'],['!!','!%','!_'],mb_strtolower($term));$q->whereRaw("LOWER(l.title) LIKE ? ESCAPE '!'",['%'.$term.'%']);}
+   $total=(clone $q)->count();$size=12;$pages=max(1,(int)ceil($total/$size));$page=min($pages,(int)($v['page']??1));
+   match($v['sort']??'modified'){'name'=>$q->orderBy('l.title')->orderBy('l.id'),'oldest'=>$q->orderBy('l.created_at')->orderBy('l.id'),'newest'=>$q->orderByDesc('l.created_at')->orderByDesc('l.id'),default=>$q->orderByDesc('l.updated_at')->orderByDesc('l.id')};
+-  return response()->json(['boards'=>$q->forPage($page,$size)->get(['l.id','l.room_id','l.title','l.closed_at','l.archived_at','l.created_at','l.updated_at','r.title as room_title','r.student_edit']), 'total'=>$total,'page'=>$page,'pages'=>$pages]);
++  return response()->json(['boards'=>$q->forPage($page,$size)->get(['l.id','l.room_id','l.title','l.closed_at','l.archived_at','l.created_at','l.updated_at','r.title as room_title','r.student_edit','r.project_archived_at']), 'total'=>$total,'page'=>$page,'pages'=>$pages]);
+  }
+  public function preview(Request $r,int $lesson){$u=$this->user($r);$this->lesson($u,$lesson);$p=DB::table('lb_pages')->where('lesson_id',$lesson)->orderBy('id')->first(['revision','scene']);return response()->json(['scene'=>$p?->scene,'revision'=>$p?->revision]);}
+  public function users(Request $r){$this->admin($r);return response()->json(DB::table('users')->orderBy('name')->limit(500)->get(['id','name','email','role','enabled']));}
+@@ -124,6 +124,6 @@
+   $base=DB::table('lb_revisions')->where(['page_id'=>$page,'revision'=>$v['base']])->value('scene');abort_if($base===null,409,'Base revision no longer available. Export your draft.');try{$merged=Scene::merge($base,$p->scene,$next);}catch(\RuntimeException $e){return response()->json(['message'=>$e->getMessage(),'revision'=>$p->revision],409);}catch(\InvalidArgumentException $e){abort(422,$e->getMessage());}
+   $rev=$p->revision;if($merged!==$p->scene){DB::table('lb_lessons')->where('id',$l->id)->update(['updated_at'=>now()]);$rev++;DB::table('lb_pages')->where('id',$page)->update(['scene'=>$merged,'revision'=>$rev,'updated_at'=>now()]);DB::table('lb_revisions')->insert(['page_id'=>$page,'revision'=>$rev,'scene'=>$merged,'actor_id'=>$u->id,'created_at'=>now()]);DB::table('lb_revisions')->where('page_id',$page)->where('revision','<',max(0,$rev-20))->delete();}
+   DB::table('lb_operations')->insert(['page_id'=>$page,'operation'=>$v['operation'],'actor_id'=>$u->id,'request_hash'=>$hash,'revision'=>$rev,'created_at'=>now()]);return response()->json(['revision'=>$rev,'scene'=>$merged]);});}
+- public function ticket(Request $r,int $room){$u=$this->user($r);$this->room($u,$room);$token=Str::random(64);DB::table('lb_tickets')->where('expires_at','<',now())->delete();DB::table('lb_tickets')->insert(['hash'=>hash('sha256',$token),'room_id'=>$room,'user_id'=>$u->id,'expires_at'=>now()->addSeconds(30)]);return response()->json(['ticket'=>$token]);}
++ public function ticket(Request $r,int $room){$u=$this->user($r);$project=$this->room($u,$room);abort_if($project->project_archived_at!==null,409,'Project is archived.');$token=Str::random(64);DB::table('lb_tickets')->where('expires_at','<',now())->delete();DB::table('lb_tickets')->insert(['hash'=>hash('sha256',$token),'room_id'=>$room,'user_id'=>$u->id,'expires_at'=>now()->addSeconds(30)]);return response()->json(['ticket'=>$token]);}
+  public function redeem(Request $r){$key=config('liveboard.realtime_key');abort_unless(is_string($key)&&strlen($key)>=32&&hash_equals($key,(string)$r->header('X-Liveboard-Key')),403);$v=$r->validate(['ticket'=>'required|string|size:64']);return DB::transaction(function()use($v){$hash=hash('sha256',$v['ticket']);$t=DB::table('lb_tickets')->where('hash',$hash)->lockForUpdate()->first();abort_unless($t&&\Illuminate\Support\Carbon::parse($t->expires_at)->isFuture(),403);$u=DB::table('users')->where('id',$t->user_id)->first();abort_unless($u&&$u->enabled,403);$this->room($u,$t->room_id);DB::table('lb_tickets')->where('hash',$hash)->delete();return response()->json(['room'=>(string)$t->room_id,'user'=>(string)$u->id]);});}
+ }

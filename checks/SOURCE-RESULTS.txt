@@ -1,0 +1,5 @@
+PASS TypeScript app and Node config checks (uploaded dependencies)
+PASS PHP syntax: LiveBoardPresence.php
+PASS PHP syntax: LiveBoardPresenceController.php
+PASS PHP syntax: liveboard-presence.php
+Not run: full native Windows Vite build, actual Laravel integration, PowerShell registration, live two-account acceptance, load/security tests.

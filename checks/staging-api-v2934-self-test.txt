@@ -1,0 +1,1 @@
+PASS fixture guard, duplicates, loopback, synthetic scene and percentile self-tests (no Laravel contact)

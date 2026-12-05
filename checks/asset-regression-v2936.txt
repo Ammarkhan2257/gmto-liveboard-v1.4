@@ -1,0 +1,12 @@
+test_scoped_load (__main__.Wiring.test_scoped_load) ... ok
+test_authorized_read (__main__.Wiring.test_authorized_read) ... ok
+test_save (__main__.Wiring.test_save) ... ok
+test_copy (__main__.Wiring.test_copy) ... ok
+test_preview_conditional_metadata (__main__.Wiring.test_preview_conditional_metadata) ... ok
+test_opt_in_no_uploads (__main__.Wiring.test_opt_in_no_uploads) ... ok
+test_native_and_rollback (__main__.Wiring.test_native_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

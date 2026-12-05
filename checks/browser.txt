@@ -1,0 +1,10 @@
+PASS compact single role trigger, no native select
+PASS current effective role checkmark
+PASS desktop flyout opens left within screen
+PASS keyboard navigation and Escape focus return
+PASS failed role change does not falsely update role
+PASS reviewer uses existing role API and closes menu
+PASS board default remains available
+PASS moderation and removal retained
+PASS 390px inline fallback fits viewport (avatar visibility enabled in harness)
+PASS no browser exceptions

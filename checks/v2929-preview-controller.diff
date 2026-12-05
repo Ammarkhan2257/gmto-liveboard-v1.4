@@ -1,0 +1,23 @@
+--- /tmp/lb28/BACKEND/app/Http/Controllers/LiveBoardController.php	2026-12-04 03:39:38.000000000 +0000
++++ BACKEND/app/Http/Controllers/LiveBoardController.php	2026-12-04 05:22:12.089970969 +0000
+@@ -50,7 +50,19 @@
+   match($v['sort']??'modified'){'name'=>$q->orderBy('l.title')->orderBy('l.id'),'oldest'=>$q->orderBy('l.created_at')->orderBy('l.id'),'newest'=>$q->orderByDesc('l.created_at')->orderByDesc('l.id'),default=>$q->orderByDesc('l.updated_at')->orderByDesc('l.id')};
+   return response()->json(['boards'=>$q->forPage($page,$size)->get(['l.id','l.room_id','l.title','l.closed_at','l.archived_at','l.created_at','l.updated_at','r.title as room_title','r.student_edit','r.project_archived_at']), 'total'=>$total,'page'=>$page,'pages'=>$pages]);
+  }
+- public function preview(Request $r,int $lesson){$u=$this->user($r);$this->lesson($u,$lesson);$p=DB::table('lb_pages')->where('lesson_id',$lesson)->orderBy('id')->first(['revision','scene']);return response()->json(['scene'=>$p?->scene,'revision'=>$p?->revision]);}
++ public function preview(Request $r,int $lesson){
++  $u=$this->user($r);$this->lesson($u,$lesson);
++  $v=$r->validate(['viewer'=>'sometimes|integer|min:1','page_id'=>'required_with:revision|integer|min:1','revision'=>'required_with:page_id|integer|min:0']);
++  abort_if(isset($v['viewer'])&&(int)$v['viewer']!==(int)$u->id,403,'Account changed. Refresh the dashboard.');
++  $query=DB::table('lb_pages')->where('lesson_id',$lesson)->orderBy('id');
++  // A conditional request reads only metadata first; authorization always precedes it.
++  if(isset($v['viewer'],$v['page_id'],$v['revision'])){
++   $meta=(clone $query)->first(['id','revision']);
++   if($meta&&(int)$meta->id===(int)$v['page_id']&&(int)$meta->revision===(int)$v['revision'])return response()->json(['scene'=>null,'page_id'=>(int)$meta->id,'revision'=>(int)$meta->revision,'unchanged'=>true,'viewer_id'=>(int)$u->id])->header('Cache-Control','private, no-store');
++  }
++  $p=$query->first(['id','revision','scene']);
++  return response()->json(['scene'=>$p?->scene,'page_id'=>$p?(int)$p->id:null,'revision'=>$p?(int)$p->revision:null,'unchanged'=>false,'viewer_id'=>(int)$u->id])->header('Cache-Control','private, no-store');
++ }
+  public function users(Request $r){$this->admin($r);return response()->json(DB::table('users')->orderBy('name')->limit(500)->get(['id','name','email','role','enabled']));}
+  public function createUser(Request $r){$u=$this->admin($r);$v=$r->validate(['name'=>'required|string|max:120','email'=>'required|email|max:254','role'=>['required',Rule::in(['tutor','student'])],'password'=>'required|string|min:14|max:72']);$v['email']=strtolower($v['email']);if(DB::table('users')->where('email',$v['email'])->exists())abort(422,'Email already exists.');$id=DB::table('users')->insertGetId(['name'=>$v['name'],'email'=>$v['email'],'role'=>$v['role'],'enabled'=>true,'password'=>Hash::make($v['password']),'created_at'=>now(),'updated_at'=>now()]);$this->audit($u->id,'account.create',(string)$id);return response()->json(['id'=>$id],201);}
+  public function createRoom(Request $r){$u=$this->admin($r);$title=$this->boardTitle($r);$id=DB::table('lb_rooms')->insertGetId(['title'=>$title,'student_edit'=>false,'created_at'=>now(),'updated_at'=>now()]);$this->audit($u->id,'room.create',(string)$id);return response()->json(['id'=>$id],201);}

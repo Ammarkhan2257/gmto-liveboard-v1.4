@@ -1,0 +1,16 @@
+/* Phone-only classroom refinements. Keep baseline layouts at other sizes. */
+@media (max-width:600px), (max-width:1000px) and (max-height:500px) and (orientation:landscape) and (pointer:coarse){
+ .wb-shell .gm2915-follow{gap:3px;flex-wrap:wrap;padding:0 6px}
+ .wb-shell .gm2915-follow span{flex:1 1 80px;font-size:11px}
+ .wb-shell .gm2915-follow button{font-size:11px;padding:4px 5px;white-space:nowrap}
+ .wb-shell .gm2916-recovery,.wb-shell .gm2916-focus-bar{flex:none;display:flex;align-items:center;gap:5px;padding:0 8px;font:500 12px/1.35 system-ui,sans-serif;flex-wrap:wrap}
+ .wb-shell .gm2916-recovery{background:#fff5dc;border-bottom:1px solid #e9d3a3;color:#694b13}
+ .wb-shell .gm2916-focus-bar{background:#edf3fb;color:#24569a;border-bottom:1px solid #d7e2f1}
+ .wb-shell .gm2916-recovery span,.wb-shell .gm2916-focus-bar span{flex:1 1 100px;min-width:0;overflow-wrap:anywhere}
+ .wb-shell .gm2916-recovery button,.wb-shell .gm2916-focus-bar button{min-height:44px;padding:4px 8px;border:0;background:transparent;color:inherit;font:600 12px system-ui,sans-serif;text-decoration:underline}
+ .wb-shell .gm2916-recovery button:disabled{opacity:.45}
+ /* Keep header and normal controls if unsaved, blocked, disconnected or a major panel is open. */
+ .lb-online-board.wb-shell.gm2916-focus-clean>.wb-header .gm2910-right{display:none}
+ .lb-online-board.wb-shell.gm2916-focus-clean .gm17-controls>.gm17-menu{display:none}
+ .lb-online-board.wb-shell.gm2916-focus-clean .gm17-controls:has(.gm17-panel-mobilenav)>.gm17-menu{display:flex}
+}
